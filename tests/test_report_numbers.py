@@ -19,5 +19,7 @@ def test_numbers_come_from_generated_reports(doc):
     if not all((ROOT / g).exists() for g in GENERATED):
         pytest.skip("run the pipeline first (python run_pipeline.py)")
     source = "\n".join((ROOT / g).read_text(encoding="utf-8") for g in GENERATED)
-    missing = sorted({n for n in NUMBER.findall((ROOT / doc).read_text(encoding="utf-8")) if n not in source})
+    text = (ROOT / doc).read_text(encoding="utf-8")
+    text = re.sub(r"https?://\S+", "", text)   # ignore URLs (e.g. badge links with %20)
+    missing = sorted({n for n in NUMBER.findall(text) if n not in source})
     assert not missing, f"{doc} quotes numbers not found in generated reports: {missing}"
