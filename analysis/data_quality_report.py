@@ -44,7 +44,7 @@ def main():
         SELECT rule, grain, any_value(detail) AS detail, any_value(action) AS action,
                count(*) AS records, count(DISTINCT incident_id) AS incidents
         FROM data_quality_issues GROUP BY rule, grain ORDER BY records DESC""").fetchall()
-    n_events = con.execute("SELECT count(*) FROM stg_incident_events").fetchone()[0]
+    n_events = con.execute("SELECT count(*) FROM int_incident_events_ordered").fetchone()[0]
     n_inc = con.execute("SELECT count(*) FROM fct_incidents").fetchone()[0]
     n_mttr = con.execute("SELECT count(*) FROM fct_incidents WHERE resolution_hours IS NOT NULL").fetchone()[0]
 
