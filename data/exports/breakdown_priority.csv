@@ -1,0 +1,5 @@
+segment,incidents,breach_rate,mttr_hours,median_hours
+1 - Critical,270,0.9815,266.1,80.2
+2 - High,408,0.9951,152.5,38.2
+3 - Moderate,23466,0.3546,174.4,21.6
+4 - Low,774,0.1589,283.2,5.0

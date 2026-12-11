@@ -1,0 +1,11 @@
+segment,incidents,breach_rate,mttr_hours,median_hours
+Category 42,3558,0.1936,98.5,0.6
+Category 26,3338,0.3047,83.3,5.6
+Category 53,2678,0.3768,128.1,27.9
+Category 46,2432,0.5156,316.0,65.7
+Category 32,1522,0.2477,64.9,1.1
+Category 9,1155,0.4078,156.2,45.8
+Category 37,1144,0.3365,129.4,22.5
+Category 23,1063,0.4751,151.6,46.3
+Category 20,1047,0.2302,58.5,1.9
+Category 57,971,0.4016,161.8,42.6

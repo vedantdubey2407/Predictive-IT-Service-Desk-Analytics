@@ -1,0 +1,8 @@
+segment,incidents,breach_rate,mttr_hours,median_hours
+1 Monday,5947,0.3553,161.3,20.9
+2 Tuesday,4951,0.3838,169.0,22.7
+3 Wednesday,4884,0.4042,207.7,23.5
+4 Thursday,4105,0.3776,192.3,20.9
+5 Friday,3829,0.3361,196.7,64.9
+6 Saturday,639,0.2113,74.9,5.6
+7 Sunday,563,0.2771,65.7,4.3

@@ -1,0 +1,6 @@
+segment,incidents,breach_rate,mttr_hours,median_hours
+Phone,24688,0.3648,177.4,21.9
+Self service,158,0.4367,302.2,50.8
+Email,59,0.661,141.2,146.0
+IVR,9,0.0,,
+Direct opening,4,0.0,20.9,17.5
