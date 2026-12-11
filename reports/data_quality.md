@@ -30,8 +30,8 @@ Base: 141,712 event rows, 24,918 incidents.
 | missing_resolved_at | incident | 1,556 | 1,556 | closed without a resolved_at timestamp | excluded from MTTR, FCR counts as not resolved |
 | opened_outside_core_period | incident | 481 | 481 | opened outside Mar-May 2016, when the log is sparse | kept; flagged with is_core_period = false |
 | missing_category | incident | 7 | 7 | no category on the final event | grouped as Unknown |
-| invalid_incident_state | event | 5 | 2 | incident_state = -100 (not a valid ServiceNow state) | state set to NULL; event kept |
 | incomplete_event_history | incident | 5 | 5 | first logged event has sys_mod_count > 0 (earlier updates missing from the log) | kept; first logged event used as creation snapshot |
+| invalid_incident_state | event | 5 | 2 | incident_state = -100 (not a valid ServiceNow state) | state set to NULL; event kept |
 
 ## Records excluded from KPIs
 

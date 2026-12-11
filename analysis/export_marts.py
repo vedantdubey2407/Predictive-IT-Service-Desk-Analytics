@@ -14,7 +14,7 @@ con = connect()
 for t in TABLES:
     path = EXPORTS / f"{t}.csv"
     # timestamps as ISO text so Power BI parses them the same way on any locale
-    con.execute(f"COPY (SELECT * FROM {t}) TO '{path.as_posix()}' (HEADER, DELIMITER ',', TIMESTAMPFORMAT '%Y-%m-%d %H:%M:%S')")
+    con.execute(f"COPY (SELECT * FROM {t} ORDER BY ALL) TO '{path.as_posix()}' (HEADER, DELIMITER ',', TIMESTAMPFORMAT '%Y-%m-%d %H:%M:%S')")
     n = con.execute(f"SELECT count(*) FROM {t}").fetchone()[0]
     print(f"{t:<24} {n:>7,} rows -> {path.name}")
 print("Also in data/exports/: at_risk_tickets.csv, whatif_routing.csv, whatif_scenarios.csv, breakdown_*.csv")

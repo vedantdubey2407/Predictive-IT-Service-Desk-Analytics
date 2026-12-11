@@ -3,5 +3,6 @@ service_desk:
   outputs:
     dev:
       type: duckdb
-      path: "../data/service_desk.duckdb"
+      # Override with the SD_DUCKDB_PATH environment variable (the tests use a temp file)
+      path: "{{ env_var('SD_DUCKDB_PATH', '../data/service_desk.duckdb') }}"
       threads: 2
