@@ -1,0 +1,123 @@
+version: 2
+models:
+  - name: fct_incidents
+    description: "One row per incident (star-schema fact)."
+    tests:
+      - expression_is_true:
+          arguments:
+            expression: "resolved_at is null or resolved_at >= opened_at"
+      - expression_is_true:
+          arguments:
+            expression: "closed_at >= opened_at"
+      - expression_is_true:
+          arguments:
+            expression: "sla_breached = not made_sla"
+    columns:
+      - name: incident_id
+        tests: [unique, not_null]
+      - name: opened_at
+        tests: [not_null]
+      - name: resolution_hours
+        tests: [non_negative]
+      - name: reassignment_count
+        tests: [non_negative]
+      - name: made_sla
+        tests: [not_null]
+      - name: opened_date
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: priority
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['1 - Critical', '2 - High', '3 - Moderate', '4 - Low']
+          - relationships:
+              arguments:
+                to: ref('dim_priority')
+                field: priority
+      - name: category
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_category')
+                field: category
+      - name: assignment_group
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_assignment_group')
+                field: assignment_group
+      - name: initial_assignment_group
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_assignment_group')
+                field: assignment_group
+      - name: location
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location
+      - name: contact_type
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_contact_type')
+                field: contact_type
+
+  - name: dim_priority
+    columns:
+      - name: priority
+        tests: [unique, not_null]
+  - name: dim_category
+    columns:
+      - name: category
+        tests: [unique, not_null]
+  - name: dim_assignment_group
+    columns:
+      - name: assignment_group
+        tests: [unique, not_null]
+  - name: dim_location
+    columns:
+      - name: location
+        tests: [unique, not_null]
+  - name: dim_contact_type
+    columns:
+      - name: contact_type
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: mart_kpi_daily
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+      - name: sla_breach_rate
+        tests:
+          - expression_is_true:
+              arguments:
+                expression: "sla_breach_rate between 0 and 1"
+      - name: mttr_hours
+        tests: [non_negative]
+  - name: mart_group_workload
+    columns:
+      - name: assignment_group
+        tests: [unique, not_null]
+  - name: mart_backlog
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+      - name: open_incidents
+        tests: [non_negative]
+  - name: data_quality_issues
+    description: "One row per record that broke a data-quality rule, with the action taken."
+    columns:
+      - name: rule
+        tests: [not_null]

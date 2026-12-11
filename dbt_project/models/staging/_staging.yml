@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: stg_incident_events
+    description: "One row per incident event. '?' -> NULL, day-first dates parsed, booleans and integers cast."
+    columns:
+      - name: incident_id
+        tests: [not_null]
+      - name: sys_updated_at
+        tests: [not_null]
+      - name: opened_at
+        tests: [not_null]
+      - name: made_sla
+        tests: [not_null]
+      - name: incident_state
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['New', 'Active', 'Awaiting User Info', 'Awaiting Vendor',
+                         'Awaiting Problem', 'Awaiting Evidence', 'Resolved', 'Closed']
+      - name: priority
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['1 - Critical', '2 - High', '3 - Moderate', '4 - Low']
+      - name: reassignment_count
+        tests: [not_null, non_negative]
+      - name: reopen_count
+        tests: [not_null, non_negative]
