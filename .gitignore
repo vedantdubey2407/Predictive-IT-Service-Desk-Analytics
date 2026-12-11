@@ -1,0 +1,22 @@
+# raw data (download from UCI, see README)
+data/raw/*
+!data/raw/.gitkeep
+# local databases
+*.duckdb
+*.duckdb.wal
+# dbt artifacts
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+logs/
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
